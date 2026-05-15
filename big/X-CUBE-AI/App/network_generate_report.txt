@@ -1,0 +1,170 @@
+ST Edge AI Core v2.2.0-20266 2adc00962
+Created date          : 2026-05-11 16:50:08
+Parameters            : generate --target stm32f4 --name network -m D:/ecg/nano_ecg_model.h5 --compression none --verbosity 1 --output D:/qms/big/X-CUBE-AI/App
+
+Exec/report summary (generate)
+--------------------------------------------------------------------------
+model file         :   D:\ecg\nano_ecg_model.h5                           
+type               :   keras                                              
+c_name             :   network                                            
+compression        :   none                                               
+options            :   allocate-inputs, allocate-outputs                  
+optimization       :   balanced                                           
+target/series      :   stm32f4                                            
+workspace dir      :   d:\OneDrive\桌面\stm 大作业\st_ai_ws                    
+output dir         :   D:\qms\big\X-CUBE-AI\App                           
+model_fmt          :   float                                              
+model_name         :   nano_ecg_model                                     
+model_hash         :   0xd310f4848c06990ce3599d683780adf7                 
+params #           :   31,109 items (121.52 KiB)                          
+--------------------------------------------------------------------------
+input 1/1          :   'input_0', f32(1x250x1), 1000 Bytes, activations   
+output 1/1         :   'dense_1', f32(1x5), 20 Bytes, activations         
+macc               :   124,264                                            
+weights (ro)       :   124,436 B (121.52 KiB) (1 segment)                 
+activations (rw)   :   4,320 B (4.22 KiB) (1 segment) *                   
+ram (total)        :   4,320 B (4.22 KiB) = 4,320 + 0 + 0                 
+--------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - nano_ecg_model
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+m_id   layer (type,original)                  oshape             param/size           macc      connected to   | c_size            c_macc              c_type                          
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+0      input_0 (Input, None)                  [b:1,h:250,c:1]                                                  |                                       
+       conv1d_conv2d (Conv2D, Conv1D)         [b:1,h:246,c:8]    48/192              9,848           input_0   | -192(-100.0%)     -9,848(-100.0%)     
+       conv1d (Nonlinearity, Conv1D)          [b:1,h:246,c:8]                        1,968     conv1d_conv2d   |                   -1,968(-100.0%)     
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+1      max_pooling1d (Pool, MaxPooling1D)     [b:1,h:123,c:8]                        1,968            conv1d   | +192(+100.0%)     +11,816(+600.4%)    Conv2D_[0]                      
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+2      conv1d_1_conv2d (Conv2D, Conv1D)       [b:1,h:119,c:16]   656/2,624          76,176     max_pooling1d   | -2,624(-100.0%)   -76,176(-100.0%)    
+       conv1d_1 (Nonlinearity, Conv1D)        [b:1,h:119,c:16]                       1,904   conv1d_1_conv2d   |                   -1,904(-100.0%)     
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+3      max_pooling1d_1 (Pool, MaxPooling1D)   [b:1,h:59,c:16]                        1,888          conv1d_1   | +2,624(+100.0%)   +78,080(+4135.6%)   Conv2D_[1]                      
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+4      flatten (Reshape, Flatten)             [b:1,c:944]                                    max_pooling1d_1   |                                       
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+5      dense_dense (Dense, Dense)             [b:1,c:32]         30,240/120,960     30,240           flatten   |                   +32(+0.1%)          Dense_/Nonlinearity_[2, 3]      
+       dense (Nonlinearity, Dense)            [b:1,c:32]                                32       dense_dense   |                   -32(-100.0%)        
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+6      dense_1_dense (Dense, Dense)           [b:1,c:5]          165/660               165             dense   |                   +75(+45.5%)         Dense_/Nonlinearity_[o][4, 5]   
+       dense_1 (Nonlinearity, Dense)          [b:1,c:5]                                 75     dense_1_dense   |                   -75(-100.0%)        
+------ -------------------------------------- ------------------ ---------------- -------- ----------------- --- ----------------- ------------------- ------------------------------- 
+model/c-model: macc=124,264/124,264  weights=124,436/124,436  activations=--/4,320 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : nano_ecg_model
+c-name                : network
+c-node #              : 6
+c-array #             : 19
+activations size      : 4320 (1 segment)
+weights size          : 124436 (1 segment)
+macc                  : 124264
+inputs                : ['input_0_output']
+outputs               : ['dense_1_output']
+
+C-Arrays (19)
+------ -------------------------- -------------- ------------------------- ------------- --------- 
+c_id   name (*_array)             item/size      domain/mem-pool           c-type        comment   
+------ -------------------------- -------------- ------------------------- ------------- --------- 
+0      conv1d_1_conv2d_bias       16/64          weights/weights           const float             
+1      conv1d_1_conv2d_output     944/3776       activations/**default**   float                   
+2      conv1d_1_conv2d_scratch0   40/160         activations/**default**   float                   
+3      conv1d_1_conv2d_scratch1   32/128         activations/**default**   float                   
+4      conv1d_1_conv2d_weights    640/2560       weights/weights           const float             
+5      conv1d_conv2d_bias         8/32           weights/weights           const float             
+6      conv1d_conv2d_output       984/3936       activations/**default**   float                   
+7      conv1d_conv2d_scratch0     5/20           activations/**default**   float                   
+8      conv1d_conv2d_scratch1     16/64          activations/**default**   float                   
+9      conv1d_conv2d_weights      40/160         weights/weights           const float             
+10     dense_1_dense_bias         5/20           weights/weights           const float             
+11     dense_1_dense_output       5/20           activations/**default**   float                   
+12     dense_1_dense_weights      160/640        weights/weights           const float             
+13     dense_1_output             5/20           activations/**default**   float         /output   
+14     dense_dense_bias           32/128         weights/weights           const float             
+15     dense_dense_output         32/128         activations/**default**   float                   
+16     dense_dense_weights        30208/120832   weights/weights           const float             
+17     dense_output               32/128         activations/**default**   float                   
+18     input_0_output             250/1000       activations/**default**   float         /input    
+------ -------------------------- -------------- ------------------------- ------------- --------- 
+
+C-Layers (6)
+------ ----------------- ---- --------------- ------- -------- ----------------------------- ------------------- 
+c_id   name (*_layer)    id   layer_type      macc    rom      tensors                       shape (array id)    
+------ ----------------- ---- --------------- ------- -------- ----------------------------- ------------------- 
+0      conv1d_conv2d     1    Conv2D          13784   192      I: input_0_output             f32(1x250x1) (18)   
+                                                               S: conv1d_conv2d_scratch0                         
+                                                               S: conv1d_conv2d_scratch1                         
+                                                               W: conv1d_conv2d_weights      f32(8x5x1x1) (9)    
+                                                               W: conv1d_conv2d_bias         f32(8) (5)          
+                                                               O: conv1d_conv2d_output       f32(1x123x8) (6)    
+------ ----------------- ---- --------------- ------- -------- ----------------------------- ------------------- 
+1      conv1d_1_conv2d   3    Conv2D          79968   2624     I: conv1d_conv2d_output       f32(1x123x8) (6)    
+                                                               S: conv1d_1_conv2d_scratch0                       
+                                                               S: conv1d_1_conv2d_scratch1                       
+                                                               W: conv1d_1_conv2d_weights    f32(16x5x1x8) (4)   
+                                                               W: conv1d_1_conv2d_bias       f32(16) (0)         
+                                                               O: conv1d_1_conv2d_output     f32(1x59x16) (1)    
+------ ----------------- ---- --------------- ------- -------- ----------------------------- ------------------- 
+2      dense_dense       5    Dense           30240   120960   I: conv1d_1_conv2d_output     f32(1x59x16) (1)    
+                                                               W: dense_dense_weights        f32(32x944) (16)    
+                                                               W: dense_dense_bias           f32(32) (14)        
+                                                               O: dense_dense_output         f32(1x32) (15)      
+------ ----------------- ---- --------------- ------- -------- ----------------------------- ------------------- 
+3      dense             5    Nonlinearity    32      0        I: dense_dense_output         f32(1x32) (15)      
+                                                               O: dense_output               f32(1x32) (17)      
+------ ----------------- ---- --------------- ------- -------- ----------------------------- ------------------- 
+4      dense_1_dense     6    Dense           165     660      I: dense_output               f32(1x32) (17)      
+                                                               W: dense_1_dense_weights      f32(5x32) (12)      
+                                                               W: dense_1_dense_bias         f32(5) (10)         
+                                                               O: dense_1_dense_output       f32(1x5) (11)       
+------ ----------------- ---- --------------- ------- -------- ----------------------------- ------------------- 
+5      dense_1           6    Nonlinearity    75      0        I: dense_1_dense_output       f32(1x5) (11)       
+                                                               O: dense_1_output             f32(1x5) (13)       
+------ ----------------- ---- --------------- ------- -------- ----------------------------- ------------------- 
+
+
+
+Number of operations per c-layer
+------- ------ -------------------------- --------- -------------- 
+c_id    m_id   name (type)                      #op           type 
+------- ------ -------------------------- --------- -------------- 
+0       1      conv1d_conv2d (Conv2D)        13,784   smul_f32_f32 
+1       3      conv1d_1_conv2d (Conv2D)      79,968   smul_f32_f32 
+2       5      dense_dense (Dense)           30,240   smul_f32_f32 
+3       5      dense (Nonlinearity)              32     op_f32_f32 
+4       6      dense_1_dense (Dense)            165   smul_f32_f32 
+5       6      dense_1 (Nonlinearity)            75     op_f32_f32 
+------- ------ -------------------------- --------- -------------- 
+total                                       124,264 
+
+Number of operation types
+---------------- --------- ----------- 
+operation type           #           % 
+---------------- --------- ----------- 
+smul_f32_f32       124,157       99.9% 
+op_f32_f32             107        0.1% 
+
+Complexity report (model)
+------ ----------------- ------------------------- ------------------------- -------- 
+m_id   name              c_macc                    c_rom                     c_id     
+------ ----------------- ------------------------- ------------------------- -------- 
+1      max_pooling1d     |||               11.1%   |                  0.2%   [0]      
+3      max_pooling1d_1   ||||||||||||||||  64.4%   |                  2.1%   [1]      
+5      dense_dense       ||||||            24.4%   ||||||||||||||||  97.2%   [2, 3]   
+6      dense_1_dense     |                  0.2%   |                  0.5%   [4, 5]   
+------ ----------------- ------------------------- ------------------------- -------- 
+macc=124,264 weights=124,436 act=4,320 ram_io=0
+
+Generated files (7)
+------------------------------------------------ 
+D:\qms\big\X-CUBE-AI\App\network_data_params.h   
+D:\qms\big\X-CUBE-AI\App\network_data_params.c   
+D:\qms\big\X-CUBE-AI\App\network_data.h          
+D:\qms\big\X-CUBE-AI\App\network_data.c          
+D:\qms\big\X-CUBE-AI\App\network_config.h        
+D:\qms\big\X-CUBE-AI\App\network.h               
+D:\qms\big\X-CUBE-AI\App\network.c               

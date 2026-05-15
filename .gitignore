@@ -1,0 +1,86 @@
+# ========================
+# Keil MDK 构建产物
+# ========================
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.htm
+*.lnp
+*.map
+*.dep
+*.lst
+*.build_log.htm
+*.sct
+*.fed
+*.plg
+*.tra
+*.bin
+
+# Keil 构建输出目录
+big/MDK-ARM/big/
+big/MDK-ARM/DebugConfig/
+big/MDK-ARM/RTE/
+
+# Keil 用户配置文件（每人不同）
+*.uvguix.*
+
+# ========================
+# STM32CubeMX / HAL 标准库
+# ========================
+*.mxproject
+big/Drivers/
+big/Middlewares/
+
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# ========================
+# 模型文件（体积大，按需取消注释）
+# ========================
+# nano_ecg_model.h5
+
+# ========================
+# 数据集（体积大，按需取消注释）
+# ========================
+# mit-bih-data/
+
+# ========================
+# 演示视频（体积大，不适合 git 管理）
+# ========================
+*.mp4
+*.avi
+*.mkv
+
+# ========================
+# OS 生成文件
+# ========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ========================
+# IDE / 编辑器
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
